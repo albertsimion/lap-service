@@ -3,46 +3,199 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us - Laptop Service</title>
-  <link href="./css/output.css" rel="stylesheet">
+  <title>About Us - TechFix Pro</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind to use Inter font and our custom dark theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'deep-dark': '#030F20',
+            'card-dark': '#0F172A', // Slate-900 for slightly lighter cards
+            'accent-blue': '#0D3F86', // Updated to the deeper blue accent color
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom style for the Inter font and overall body */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    
+    body {
+      background-color: #030F20;
+      font-family: 'Inter', sans-serif;
+      color: #E5E7EB; /* Light text color */
+    }
+  </style>
 </head>
-<body class="bg-gray-100 font-sans">
+<body class="antialiased">
+
   <!-- Navbar -->
-  <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center">
-    <div class="text-xl font-bold">Laptop Service</div>
-    <ul class="flex space-x-6">
-      <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
-      <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
-      <li><a href="pricing.html" class="hover:text-blue-400">Pricing</a></li>
-      <li><a href="about.html" class="hover:text-blue-400">About</a></li>
-      <li><a href="booking.html" class="hover:text-blue-400">Book Service</a></li>
-      <li><a href="faq.html" class="hover:text-blue-400">FAQ</a></li>
-      <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+  <nav class="bg-card-dark shadow-lg px-4 py-4 flex flex-col md:flex-row justify-between items-center sticky top-0 z-10">
+    <div class="text-2xl font-extrabold text-accent-blue tracking-wider mb-3 md:mb-0">TechFix Pro</div>
+    <ul class="flex flex-wrap justify-center space-x-4 md:space-x-6 text-sm md:text-base">
+      <li><a href="#" class="hover:text-accent-blue transition duration-200">Home</a></li>
+      <li><a href="#" class="hover:text-accent-blue transition duration-200">Services</a></li>
+      <li><a href="#" class="hover:text-accent-blue transition duration-200">Pricing</a></li>
+      <li><a href="#" class="text-accent-blue font-semibold border-b-2 border-accent-blue">About</a></li>
+      <li><a href="#" class="hover:text-accent-blue transition duration-200">Book Service</a></li>
+      <li><a href="#" class="hover:text-accent-blue transition duration-200">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- About Section -->
-  <section class="py-16 px-6 md:px-20">
-    <h1 class="text-4xl font-bold text-center mb-6">About Us</h1>
-    <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
-      We are a team of certified laptop technicians offering nationwide support for hardware repair, software installation, and performance optimization. 
-      Our mission is to make laptop servicing fast, transparent, and reliable.
-    </p>
+  <!-- About Section: Company Overview & Mission -->
+  <section class="py-16 px-6 md:px-12 lg:px-24">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-5xl font-extrabold text-center mb-4 text-white">
+        The TechFix Pro Story
+      </h1>
+      <p class="text-center text-gray-400 max-w-4xl mx-auto mb-12 text-lg">
+        <!-- 1. Company/Service Overview -->
+        **TechFix Pro** has been providing **expert laptop and PC repair services for over 8 years**, serving thousands of satisfied private and business customers nationwide. We are driven by a simple goal: to restore your device's full potential quickly, affordably, and reliably.
+      </p>
 
-    <div class="grid md:grid-cols-3 gap-8 text-center">
-      <div class="p-6 bg-white rounded-lg shadow">
-        <h3 class="text-xl font-semibold text-blue-600">Our Mission</h3>
-        <p class="text-gray-600 mt-2">Deliver professional laptop servicing accessible to every customer across the nation.</p>
-      </div>
-      <div class="p-6 bg-white rounded-lg shadow">
-        <h3 class="text-xl font-semibold text-blue-600">Our Vision</h3>
-        <p class="text-gray-600 mt-2">To become the most trusted name in laptop care with innovation & customer-first service.</p>
-      </div>
-      <div class="p-6 bg-white rounded-lg shadow">
-        <h3 class="text-xl font-semibold text-blue-600">Our Team</h3>
-        <p class="text-gray-600 mt-2">Experienced engineers & technicians who ensure quality in every repair.</p>
+      <!-- 2. Your Mission & Values -->
+      <div class="bg-card-dark p-8 rounded-xl shadow-2xl border border-gray-700/50">
+        <div class="flex flex-col md:flex-row items-center">
+          <svg class="w-16 h-16 text-accent-blue mb-4 md:mb-0 md:mr-8 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 111.955 0 0112 2c-2.31 0-4.603.585-6.618 1.764M2.382 7.828A11.955 11.955 0 0012 22a11.955 11.955 0 009.618-14.172"></path>
+          </svg>
+          <div>
+            <h2 class="text-3xl font-bold text-white mb-3">Our Unwavering Commitment</h2>
+            <p class="text-gray-300 leading-relaxed">
+              Our mission is to ensure every laptop functions like new, backed by a commitment to **quality, reliability, and unparalleled customer satisfaction**. We believe in fixing the problem right the first time, offering fast, affordable, and completely trustworthy repair solutions.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Expertise & Services Snapshot Section -->
+  <section class="py-16 px-6 md:px-12 lg:px-24">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
+
+      <!-- 4. Expertise & Team -->
+      <div class="p-8 bg-card-dark rounded-xl shadow-xl border border-gray-700/50">
+        <h3 class="text-3xl font-bold text-white mb-6 border-b border-accent-blue/50 pb-3">Expertise You Can Trust</h3>
+        <p class="text-gray-400 mb-6">
+          Meet the professionals dedicated to restoring your device. Our commitment to excellence starts with our team.
+        </p>
+        <ul class="space-y-4 text-gray-300">
+          <li class="flex items-start">
+            <svg class="w-6 h-6 text-accent-blue mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            <span class="font-semibold">Certified Professionals:</span> Our technicians are **industry-certified** and undergo continuous training to stay ahead of the latest technology and complex repairs.
+          </li>
+          <li class="flex items-start">
+            <svg class="w-6 h-6 text-accent-blue mr-3 mt-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1l-.75-3M3 17h18M5 17v-4a1 1 0 011-1h12a1 1 0 011 1v4M12 3v1M4 5h16a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V7a2 2 0 012-2z"></path></svg>
+            <span class="font-semibold">All Major Brands:</span> We have deep expertise in all major laptop brands, including Dell, HP, Lenovo, Apple, ASUS, and Acer, ensuring **precise and professional repairs** every time.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3. Services Snapshot -->
+      <div class="p-8 bg-card-dark rounded-xl shadow-xl border border-gray-700/50">
+        <h3 class="text-3xl font-bold text-white mb-6 border-b border-accent-blue/50 pb-3">Key Service Snapshot</h3>
+        <p class="text-gray-400 mb-6">
+          A quick look at what we specialize in (see our Services page for full details):
+        </p>
+        <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="p-4 bg-deep-dark rounded-lg hover:ring-2 ring-accent-blue transition duration-300">
+                <p class="font-semibold text-white">Software Installation & Troubleshooting</p>
+            </div>
+            <div class="p-4 bg-deep-dark rounded-lg hover:ring-2 ring-accent-blue transition duration-300">
+                <p class="font-semibold text-white">Advanced Virus & Malware Removal</p>
+            </div>
+            <div class="p-4 bg-deep-dark rounded-lg hover:ring-2 ring-accent-blue transition duration-300">
+                <p class="font-semibold text-white">Hardware Upgrades (RAM/SSD)</p>
+            </div>
+            <div class="p-4 bg-deep-dark rounded-lg hover:ring-2 ring-accent-blue transition duration-300">
+                <p class="font-semibold text-white">Screen Replacements & Hinge Repair</p>
+            </div>
+            <div class="col-span-2 p-4 bg-deep-dark rounded-lg hover:ring-2 ring-accent-blue transition duration-300">
+                <p class="font-semibold text-white">Full System Diagnostics & Optimization</p>
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Why Choose Us / Key Advantages -->
+  <section class="py-16 px-6 md:px-12 lg:px-24 bg-card-dark border-t border-b border-gray-700/50">
+    <div class="max-w-6xl mx-auto">
+      <h3 class="text-4xl font-bold text-center text-white mb-10">Why Choose TechFix Pro?</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="p-6 bg-deep-dark rounded-xl shadow-lg border border-accent-blue/20 transform hover:scale-[1.03] transition duration-300">
+            <svg class="w-8 h-8 text-accent-blue mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <h4 class="text-xl font-semibold text-white mb-2">Quick Turnaround</h4>
+            <p class="text-gray-400">Most repairs are completed within 24-48 hours, minimizing your downtime.</p>
+        </div>
+
+        <div class="p-6 bg-deep-dark rounded-xl shadow-lg border border-accent-blue/20 transform hover:scale-[1.03] transition duration-300">
+            <svg class="w-8 h-8 text-accent-blue mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+            <h4 class="text-xl font-semibold text-white mb-2">Genuine Parts</h4>
+            <p class="text-gray-400">We use only original equipment manufacturer (OEM) or high-quality genuine replacement parts.</p>
+        </div>
+
+        <div class="p-6 bg-deep-dark rounded-xl shadow-lg border border-accent-blue/20 transform hover:scale-[1.03] transition duration-300">
+            <svg class="w-8 h-8 text-accent-blue mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            <h4 class="text-xl font-semibold text-white mb-2">Transparent Pricing</h4>
+            <p class="text-gray-400">No hidden fees. You get a clear, upfront quote before any work is started.</p>
+        </div>
+
+        <div class="p-6 bg-deep-dark rounded-xl shadow-lg border border-accent-blue/20 transform hover:scale-[1.03] transition duration-300">
+            <svg class="w-8 h-8 text-accent-blue mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2c-2.31 0-4.603.585-6.618 1.764M2.382 7.828A11.955 11.955 0 0012 22a11.955 11.955 0 009.618-14.172"></path></svg>
+            <h4 class="text-xl font-semibold text-white mb-2">Warranty on All Repairs</h4>
+            <p class="text-gray-400">We stand by our work with a comprehensive 90-day warranty on all parts and labor.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+  <!-- 6. Optional: Customer Trust Signals (Testimonial & Brands) -->
+  <section class="py-16 px-6 md:px-12 lg:px-24">
+    <div class="max-w-6xl mx-auto">
+      <h3 class="text-4xl font-bold text-center text-white mb-10">What Our Customers Say</h3>
+
+      <!-- Testimonial Card -->
+      <div class="max-w-3xl mx-auto p-8 bg-card-dark rounded-xl shadow-2xl border-l-4 border-accent-blue mb-12">
+        <svg class="w-10 h-10 text-accent-blue opacity-50 mb-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.746 17.616c-.722 0-1.464-.322-2.146-.966C4.84 15.753 4 14.28 4 12.5v-3.41c0-1.554.437-2.614 1.31-3.181C6.082 5.37 7.03 5.083 8.053 5.083c.96 0 1.763.298 2.408.894.646.596.969 1.488.969 2.676v.382H8.55V8.536c0-1.037-.258-1.782-.774-2.235-.515-.453-1.07-.679-1.666-.679-.652 0-1.144.172-1.478.515-.333.344-.5.858-.5 1.54V12.5c0 1.25.437 2.112 1.31 2.585.874.473 1.834.709 2.87.709 1.258 0 2.227-.376 2.906-1.127.679-.75 1.018-1.92 1.018-3.513V9.09h1.996v3.41c0 1.944-.526 3.486-1.577 4.626-1.052 1.14-2.482 1.711-4.29 1.711zM16.996 17.616c-.722 0-1.464-.322-2.146-.966C14.08 15.753 13.314 14.28 13.314 12.5v-3.41c0-1.554.437-2.614 1.31-3.181C15.386 5.37 16.334 5.083 17.358 5.083c.96 0 1.763.298 2.408.894.646.596.969 1.488.969 2.676v.382h-1.832V8.536c0-1.037-.258-1.782-.774-2.235-.515-.453-1.07-.679-1.666-.679-.652 0-1.144.172-1.478.515-.333.344-.5.858-.5 1.54V12.5c0 1.25.437 2.112 1.31 2.585.874.473 1.834.709 2.87.709 1.258 0 2.227-.376 2.906-1.127.679-.75 1.018-1.92 1.018-3.513V9.09h1.996v3.41c0 1.944-.526 3.486-1.577 4.626-1.052 1.14-2.482 1.711-4.29 1.711z"/></svg>
+        <p class="text-2xl italic text-gray-200 leading-snug mb-4">
+          "My laptop had a complex motherboard issue, and TechFix Pro solved it when two other shops gave up. The transparent pricing and 90-day warranty gave me total peace of mind. Highly recommend their certified team!"
+        </p>
+        <p class="text-lg font-semibold text-accent-blue">— Sarah L., Marketing Manager</p>
+      </div>
+      
+      <!-- Brand Logos/Trust Bar (Mockup) -->
+      <div class="mt-12">
+          <p class="text-center text-gray-500 text-sm uppercase tracking-widest mb-6">Certified to service these major brands and more</p>
+          <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-75">
+            <!-- Mock Brand Logos -->
+            <span class="text-xl font-bold text-gray-400">DELL</span>
+            <span class="text-xl font-bold text-gray-400">HP</span>
+            <span class="text-xl font-bold text-gray-400">LENOVO</span>
+            <span class="text-xl font-bold text-gray-400">ASUS</span>
+            <span class="text-xl font-bold text-gray-400">ACER</span>
+            <span class="text-xl font-bold text-gray-400">APPLE</span>
+          </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-card-dark text-gray-400 p-6 text-center text-sm border-t border-gray-700/50">
+    &copy; 2025 TechFix Pro. All rights reserved. | Quality Repair Since 2017.
+  </footer>
+
 </body>
 </html>
