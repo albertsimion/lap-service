@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop Service Center</title>
+    <!-- Using Tailwind CDN since local file references cannot be loaded here -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ensures anchor tags behave like blocks for the service cards */
+        .service-card {
+            display: block;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        /* Custom style for the Capability icons to ensure they are visually clean */
+        /* ICON SIZE INCREASED HERE */
+        .capability-icon-wrapper {
+            flex-shrink: 0; /* Prevents icon from shrinking on small screens */
+            width: 8rem; /* Increased size from 5rem (80px) to 8rem (128px) */
+            height: 8rem; /* Increased size from 5rem (80px) to 8rem (128px) */
+            background-color: #dbeafe; /* bg-blue-50 */
+            border-radius: 9999px; /* rounded-full */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            /* Increased shadow for more impressiveness */
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06); 
+        }
+        .capability-icon {
+            width: 7rem; /* Increased size from 4rem (64px) to 7rem (112px) */
+            height: 7rem; /* Increased size from 4rem (64px) to 7rem (112px) */
+            object-fit: cover;
+            border-radius: 9999px; /* rounded-full */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- Navbar -->
+    <!-- NOTE: If you need this navbar to be fixed, you must add 'fixed top-0 w-full z-50' classes here -->
+    <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-bold">Laptop Service</div>
+        <ul class="flex space-x-6">
+            <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+            <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
+            <li><a href="pricing.html" class="hover:text-blue-400">Pricing</a></li>
+            <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+            <li><a href="booking.html" class="hover:text-blue-400">Book Service</a></li>
+            <li><a href="faq.html" class="hover:text-blue-400">FAQ</a></li>
+            <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gray-900 text-white py-16 px-6 md:px-10 flex flex-col-reverse md:flex-row items-center">
+        <!-- Left: Text -->
+        <div class="md:w-1/2 mb-10 md:mb-0">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-left">
+                READY TO <span class="text-blue-400">SERVICE</span>
+            </h1>
+            <p class="mt-6 text-gray-300 text-left text-lg md:text-xl max-w-xl">
+                Precision-driven hardware servicing, OS deployment, BIOS configuration, and enterprise-grade system builds under one roof.
+            </p>
+            
+            <!-- ADJUSTED BUTTON: Smaller padding (px-6 py-3) and larger text (text-lg) -->
+            <a href="booking.html" class="mt-8 inline-block px-6 py-3 bg-blue-500 text-lg text-white rounded-lg hover:bg-blue-600 transition duration-300">
+                Schedule
+            </a>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="md:w-1/2 flex justify-center mb-6 md:mb-0">
+            <!-- Added max-w-full and h-auto for better responsiveness -->
+            <img src="images/l.png" alt="Laptop Service" class="w-full max-w-md rounded-lg shadow-lg">
+        </div>
+    </section>
+
+    <!-- Core Services -->
+    <section id="services" class="py-12 text-center bg-gray-100">
+        <!-- Text color changed to visible dark text against light background -->
+        <h2 class="text-3xl font-bold mb-6 text-gray-900">Core Services</h2>
+        <div class="grid md:grid-cols-4 gap-6 px-8">
+            
+            <!-- Service 1: Software Optimization (Reduced size p-4, increased text text-lg) -->
+            <a href="software-optimization.html" 
+               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
+                Software Optimization
+            </a>
+
+            <!-- Service 2: Hardware Diagnostics (Reduced size p-4, increased text text-lg) -->
+            <a href="diagnostics-page.html" 
+               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
+                Hardware Diagnostics
+            </a>
+
+            <!-- Service 3: Network Service (Reduced size p-4, increased text text-lg) -->
+            <a href="net.html" 
+               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
+                Network Service
+            </a>
+
+            <!-- Service 4: Thermal Cleaning (Reduced size p-4, increased text text-lg) -->
+            <a href="thermal-cleaning.html" 
+               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
+                Thermal Cleaning
+            </a>
+            
+        </div>
+    </section>
+
+    <!-- Capabilities (new section below Core Services) -->
+    <section id="capabilities" class="py-12 bg-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- Heading text color is dark by default but explicitly ensuring it is visible -->
+            <h2 class="text-2xl md:text-3xl font-semibold text-center mb-4 text-gray-900">What We Can Do</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+                Our capabilities are built to support both individual users and enterprise-grade systems — from precise hardware repair to performance tuning and secure data management.
+            </p>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <!-- Certified Technicians -->
+                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
+                    <div class="capability-icon-wrapper">
+                        <img src="images/c.png" alt="Certified Icon" class="capability-icon">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-600">Certified Technicians</h3>
+                        <p class="text-gray-600 mt-2">
+                            Our team comprises industry-certified engineers and system specialists with years of hands-on experience in laptop hardware repair, operating system deployment, BIOS configuration, and performance optimization.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quality Assurance -->
+                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
+                    <div class="capability-icon-wrapper">
+                        <img src="images/c1.png" alt="Quality Icon" class="capability-icon">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-600">Quality Assurance</h3>
+                        <p class="text-gray-600 mt-2">
+                            Every machine goes through multi-stage testing and verification — burn-in tests, driver validation and performance checks — to ensure reliability before delivery.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Nationwide Service -->
+                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
+                    <div class="capability-icon-wrapper">
+                        <img src="images/c2.png" alt="Nationwide Icon" class="capability-icon">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-600">Nationwide Service</h3>
+                        <p class="text-gray-600 mt-2">
+                            We operate through a well-connected logistics network providing pickup & delivery options across many cities so you can get professional support wherever you are.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Customer Education -->
+                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
+                    <div class="capability-icon-wrapper">
+                        <img src="images/c3.png" alt="Education Icon" class="capability-icon">
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-blue-600">Customer Education</h3>
+                        <p class="text-gray-600 mt-2">
+                            We don't just fix issues — we help customers understand their systems better with clear guidance and recommendations to avoid repeat problems.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-12 bg-gray-900 text-white">
+        <h2 class="text-3xl font-bold text-center mb-6">Contact Us</h2>
+        <div class="max-w-lg mx-auto">
+            <form id="contactForm" class="space-y-4">
+                <input type="text" name="name" placeholder="Your Name" class="w-full px-4 py-2 rounded text-black" required>
+                <input type="email" name="email" placeholder="Your Email" class="w-full px-4 py-2 rounded text-black" required>
+                <textarea name="message" placeholder="Your Message" class="w-full px-4 py-2 rounded text-black" required></textarea>
+                <button type="submit" class="w-full bg-blue-500 py-2 rounded hover:bg-blue-600">Send</button>
+            </form>
+            <p id="responseMessage" class="mt-4 text-center"></p>
+        </div>
+    </section>
+
+    <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const formData = {
+            name: this.name.value,
+            email: this.email.value,
+            message: this.message.value
+        };
+
+        try {
+            const res = await fetch("http://localhost:5000/api/contact", {   // backend API
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await res.json();
+            if (result.success) {
+                document.getElementById('responseMessage').textContent =
+                    "✅ Thank you for your message! We will be in touch shortly.";
+                this.reset();
+            } else {
+                document.getElementById('responseMessage').textContent =
+                    "❌ Failed to send message. Try again later.";
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            document.getElementById('responseMessage').textContent =
+                "⚠️ Server error. Please try again.";
+        }
+    });
+</script>
+</body>
+</html>

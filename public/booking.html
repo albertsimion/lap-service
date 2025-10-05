@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Laptop Service - Quick & Easy</title>
+    <script src="https://cdn.tailwindcss.com"></script> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* THEME COLORS (1F2937 is the charcoal) */
+            --primary-color: #1F2937; 
+            --secondary-color: #6c757d; 
+            --background-light: #f8f9fa;
+            --background-dark: #ffffff; 
+            --visual-accent: #374151; 
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 1. Global Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-light);
+        }
+
+        nav {
+            position: fixed; 
+            top: 0;          
+            width: 100%;     
+            z-index: 1000; 
+        }
+        
+        /* Center the main content below the navbar */
+        .main-content-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px; 
+            min-height: calc(100vh - 70px); /* Adjust height to fill viewport below the navbar */
+        }
+
+        /* 2. Main Container (The Responsive Wrapper) */
+        .booking-container {
+            display: flex; 
+            max-width: 1100px;
+            width: 100%;
+            background-color: var(--background-dark);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden; 
+        }
+
+        /* 3. Visual Component (Left Column - Desktop Only) */
+        .visual-panel {
+            flex: 1; 
+            background: linear-gradient(135deg, var(--primary-color), var(--visual-accent));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .visual-panel h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .visual-panel p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+        
+        .visual-panel ul {
+            list-style: none;
+        }
+        
+        .visual-panel li {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .visual-panel li i {
+            margin-right: 8px;
+            color: #4ade80; 
+        }
+
+        /* 4. Form Component (Right Column) */
+        .form-panel {
+            flex: 1.2; 
+            padding: 40px;
+        }
+
+        .form-panel h1 {
+            color: var(--primary-color); 
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        /* 5. Input Field Styling with Icons */
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px; 
+            color: var(--secondary-color);
+            pointer-events: none; 
+            transition: color 0.3s;
+        }
+        
+        .input-group select + i {
+            top: 40px;
+        }
+        .input-group textarea + i {
+             top: 40px; 
+        }
+        /* Style for client-side validation error message */
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 10px 10px 10px 40px; 
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            appearance: none; 
+        }
+        
+        .input-group select {
+            padding-right: 10px; 
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary-color); 
+            box-shadow: 0 0 0 0.2rem rgba(31, 41, 55, 0.25); 
+            outline: none;
+        }
+        
+        .input-group input:focus + i,
+        .input-group select:focus + i,
+        .input-group textarea:focus + i {
+            color: var(--primary-color); 
+        }
+        
+        /* Submit Button */
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color); 
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-button:hover {
+            background-color: var(--visual-accent); 
+        }
+        
+        .submit-button:active {
+            transform: scale(0.99);
+        }
+        
+        /* 6. Mobile Responsiveness: Stacking Layout */
+        @media (max-width: 768px) {
+            
+            body {
+                padding: 0; 
+            }
+            
+            .main-content-wrapper {
+                padding: 20px 0;
+                min-height: auto;
+            }
+            
+            .booking-container {
+                flex-direction: column; 
+                border-radius: 0; 
+                box-shadow: none;
+            }
+
+            .visual-panel {
+                padding: 30px 20px;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .visual-panel h2 {
+                font-size: 1.8rem;
+            }
+            
+            .visual-panel p {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .form-panel {
+                padding: 30px 20px;
+            }
+            
+            .form-panel h1 {
+                font-size: 1.5rem;
+            }
+            
+            /* Hide full menu on mobile and use Tailwind's responsive nav pattern */
+            nav ul {
+                display: none; 
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+
+        /* 7. Modal Styles and Animation */
+        @keyframes bounce-once {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .animate-pop {
+            animation: bounce-once 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center">
+        <div class="text-xl font-bold">Laptop Service</div>
+        <ul class="flex space-x-6">
+            <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+            <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
+            <li><a href="pricing.html" class="hover:text-blue-400">Pricing</a></li>
+            <li><a href="about.html" class="hover:text-blue-400">About</a></li>
+            <li><a href="booking.html" class="hover:text-blue-400">Book Service</a></li>
+            <li><a href="faq.html" class="hover:text-blue-400">FAQ</a></li>
+            <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div class="main-content-wrapper">
+        <div class="booking-container">
+            
+            <div class="visual-panel">
+                <h2>Fast & Reliable Laptop Service</h2>
+                <p>Book your service appointment today. Our certified technicians are ready to fix any issue, from screen replacement to complex data recovery.</p>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Transparent Pricing</li>
+                    <li><i class="fas fa-check-circle"></i> Certified Technicians</li>
+                    <li><i class="fas fa-check-circle"></i> Quick Turnaround</li>
+                </ul>
+            </div>
+            
+            <div class="form-panel">
+                <h1>Schedule Your Repair</h1>
+                <form action="/submit-booking" method="POST">
+                    
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@gmail.com" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="(+91) 00000-00000" required>
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="brand">Laptop Brand/Model</label>
+                        <input type="text" id="brand" name="brand" placeholder="e.g., Dell XPS 13, MacBook Pro" required>
+                        <i class="fas fa-laptop"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="service">Select Service Type</label>
+                        <select id="service" name="service" required>
+                            <option value="" disabled selected>Choose a service...</option>
+                            <option value="screen">Screen Replacement</option>
+                            <option value="battery">Battery/Charging Port</option>
+                            <option value="software">Software/OS Repair</option>
+                            <option value="data">Data Recovery</option>
+                            <option value="other">General Repair/Other</option>
+                        </select>
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="datetime">Preferred Appointment Date & Time</label>
+                        <input type="datetime-local" id="datetime" name="datetime" required>
+                        <i class="fas fa-clock"></i>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="description">Detailed Description of Issue</label>
+                        <textarea id="description" name="description" rows="4" placeholder="e.g., The screen is flickering after a drop."></textarea>
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+
+                    <button type="submit" class="submit-button">Confirm Booking</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="successModal" class="fixed inset-0 bg-gray-900 bg-opacity-70 flex items-center justify-center hidden z-[1001]">
+        <div class="bg-white p-8 rounded-lg shadow-2xl max-w-sm w-full text-center transform transition-all duration-300 scale-95">
+            <div class="text-green-500 mb-4">
+                <i class="fas fa-check-circle fa-5x animate-pop"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-2">Booking Confirmed!</h3>
+            <p class="text-gray-600 mb-6">Your service appointment has been successfully scheduled. Check your email for details.</p>
+            <button onclick="closeModal()" class="bg-gray-800 text-white px-4 py-2 rounded-full hover:bg-gray-700 transition submit-button">
+                Got It
+            </button>
+        </div>
+    </div>
+    <script src="booking.js" defer></script>
+
+</body>
+</html>

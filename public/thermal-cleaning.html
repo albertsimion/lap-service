@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning & Thermal Care - Infinite Rotational Carousel</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles for the visual "Cover Flow" and positioning effect */
+        body { font-family: Arial, sans-serif; }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            position: absolute;
+            left: 50%;
+            width: max-content; 
+            transition: transform 0.5s ease-in-out; 
+            align-items: center; 
+        }
+
+        .carousel-slide {
+            flex: 0 0 auto;
+            width: 300px; 
+            height: 300px; 
+            margin: 0 -30px; 
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.5s ease-in-out, z-index 0.5s ease-in-out, opacity 0.5s;
+            position: relative;
+            opacity: 0.7;
+            z-index: 10;
+            cursor: pointer; /* Visual cue for clickability */
+        }
+
+        .carousel-slide.active {
+            transform: scale(1.2); 
+            opacity: 1; 
+            z-index: 30; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Ensure the anchor tag covers the entire slide and image styling applies */
+        .carousel-slide a,
+        .carousel-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 1rem;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 50; 
+            font-size: 1.5rem;
+            transition: background 0.3s;
+        }
+        .nav-button:hover { background: rgba(0, 0, 0, 0.8); }
+        .nav-button-left { left: 5%; }
+        .nav-button-right { right: 5%; }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #4b5563;
+            border-radius: 50%;
+            margin: 0 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot-indicator.active {
+            background-color: #3b82f6; 
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <header class="bg-gray-800 p-4 shadow-md">
+        <nav class="container mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <a href="#" class="text-xl font-bold text-blue-400">YourLap</a>
+                <div class="hidden md:flex space-x-4">
+                    <a href="index.html" class="text-gray-300 hover:text-white">Home</a>
+                    <a href="booking.html" class="text-gray-300 hover:text-white">Booking</a>
+                    <a href="faq.html" class="text-gray-300 hover:text-white">faq</a>
+                    <a href="pricing.html" class="text-gray-300 hover:text-white">pricing</a>
+                    <a href="net.html" class="text-gray-300 hover:text-white">Network</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <input type="text" placeholder="Search..." class="bg-gray-700 text-gray-200 px-3 py-1 rounded-md border border-gray-600">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1 px-4 rounded-md">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow pt-8 pb-16">
+        <section class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">LAPTOP CLEANING & THERMAL CARE</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                Keep your laptop cool and dust-free for peak performance and a longer lifespan.
+            </p>
+
+            <div class="relative w-full max-w-6xl mx-auto carousel-container"
+                 id="carouselContainer"> 
+                 <div class="carousel-track" id="carouselTrack">
+                    
+                    <div class="carousel-slide is-clone" data-original-index="5">
+                        <a href="data-recovery.html">
+                            <img src="images/Datarecovery.png" alt="Clone 6">
+                        </a>
+                    </div>
+
+                    <div class="carousel-slide" data-original-index="0">
+                        <a href="net.html">
+                            <img src="images/networkservice.png" alt="Image 1 (Network)">
+                        </a>
+                    </div>
+                    <div class="carousel-slide" data-original-index="1">
+                        <a href="thermal-cleaning.html">
+                            <img src="images/ther.png" alt="Image 2 (Thermal)">
+                        </a>
+                    </div>
+                    <div class="carousel-slide" data-original-index="3">
+                        <a href="software-optimization.html">
+                            <img src="images/prefor.png" alt="Image 4 (Optimization)">
+                        </a>
+                    </div>
+                    <div class="carousel-slide" data-original-index="4">
+                        <a href="diagnostics-page.html">
+                            <img src="images/dia.png" alt="Image 5 (Diagnostics)">
+                        </a>
+                    </div>
+                    <div class="carousel-slide" data-original-index="5">
+                        <a href="data-recovery.html">
+                            <img src="images/Datarecovery.png" alt="Image 6 (Data)">
+                        </a>
+                    </div>
+
+                    <div class="carousel-slide is-clone" data-original-index="0">
+                        <a href="network-service.html">
+                            <img src="images/networkservice.png" alt="Clone 1">
+                        </a>
+                    </div>
+                </div>
+
+                <button class="nav-button nav-button-left" onclick="stopAutoRotate(); moveSlide(-1); startAutoRotate();">&#10094;</button>
+                <button class="nav-button nav-button-right" onclick="stopAutoRotate(); moveSlide(1); startAutoRotate();">&#10095;</button>
+
+                <div class="flex justify-center mt-8 space-x-2 absolute bottom-4 w-full" id="dotIndicators">
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gray-800 pt-16 pb-20 mt-20 relative overflow-hidden">
+             <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                 <div class="bg-gray-900 border border-red-700 rounded-lg p-6 flex flex-col items-center text-center shadow-lg">
+                    <div class="mb-4 text-red-400"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                    <h3 class="text-xl font-semibold text-white mb-3">QUICK HIGHLIGHTS</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">“Keep your laptop cool and dust-free for peak performance.”</p>
+                </div>
+                <div class="bg-gray-900 border border-red-700 rounded-lg p-6 flex flex-col items-center text-center shadow-lg">
+                    <div class="mb-4 text-red-400"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 0112 20.982v-2.356A6 6 0 106.343 12h-2.356a8 8 0 1113.67 6.657z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.343 6.343L3.657 3.657m13.986 13.986l2.686 2.686M12 3v2.356M3.657 17.657l2.686-2.686M17.657 6.343l-2.686 2.686"></path></svg></div>
+                    <h3 class="text-xl font-semibold text-white mb-3">SERVICE OVERVIEW</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">“We clean internal dust, replace thermal paste, and maintain the cooling system to prevent overheating and extend your laptop’s life.”</p>
+                </div>
+                <div class="bg-gray-900 border border-red-700 rounded-lg p-6 flex flex-col items-center text-center shadow-lg">
+                    <div class="mb-4 text-red-400"><svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                    <h3 class="text-xl font-semibold text-white mb-3">FULL DETAILS</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">“Overheating slows down performance and damages internal parts. Our cleaning & thermal care service includes deep dust removal, thermal paste replacement, and cooling system maintenance. This not only prevents overheating but also boosts efficiency, keeps your laptop running quietly, and extends its lifespan.”</p>
+                </div>
+            </div>
+            <div class="flex justify-end pr-8 pb-8 mt-12 md:mt-16">
+    <!-- Changed <button> to <a href="booking.html"> to enable redirection -->
+    <a href="diag2.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg text-lg">
+        Get Connected
+    </a>
+</div>
+        </section>
+    </main>
+
+    <script>
+        const carouselTrack = document.getElementById('carouselTrack');
+        const slides = Array.from(carouselTrack.children);
+        const dotIndicatorsContainer = document.getElementById('dotIndicators');
+        const carouselContainer = document.getElementById('carouselContainer');
+        
+        // Define the indices and constants
+        const SLIDE_WIDTH = 300; 
+        const OVERLAP = 30; 
+        const ACTIVE_SCALE = 1.2;
+        // There are 4 original slides (4 + 2 clones = 6 total children)
+        const ORIGINAL_SLIDES_COUNT = slides.length - 2; 
+        const TRANSITION_DURATION = 500; // 0.5s in milliseconds
+        // Set rotation interval to 5 seconds
+        const ROTATION_INTERVAL_MS = 5000; 
+
+        // State for auto-rotation
+        // Start on the third slide (index 2: Thermal Paste)
+        let currentIndex = 2; 
+        let rotationInterval;
+
+        function updateCarousel() {
+            // 1. Calculate the transform for centering (Cover Flow logic)
+            const baseShift = currentIndex * (SLIDE_WIDTH - OVERLAP);
+            const scaleCompensation = (SLIDE_WIDTH * (ACTIVE_SCALE - 1)) / 2;
+            const transformValue = - (baseShift - scaleCompensation);
+            
+            carouselTrack.style.transform = `translateX(${transformValue}px)`;
+
+            // 2. Update active state for visual effects.
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === currentIndex) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // 3. Handle the dot indicators
+            let dotIndex = currentIndex - 1; 
+            if (dotIndex === -1) { 
+                dotIndex = ORIGINAL_SLIDES_COUNT - 1;
+            } else if (dotIndex === ORIGINAL_SLIDES_COUNT) { 
+                dotIndex = 0;
+            }
+
+            updateDots(dotIndex);
+            
+            // 4. Check for the 'snap-back' condition (Infinite Loop Logic)
+            if (currentIndex === 0) { // Moved to the last clone
+                setTimeout(() => {
+                    setInfinitePosition(ORIGINAL_SLIDES_COUNT);
+                }, TRANSITION_DURATION);
+            } else if (currentIndex === ORIGINAL_SLIDES_COUNT + 1) { // Moved to the first clone
+                setTimeout(() => {
+                    setInfinitePosition(1);
+                }, TRANSITION_DURATION);
+            }
+        }
+        
+        function setInfinitePosition(targetIndex) {
+            // Temporarily disable transition for the instant jump
+            carouselTrack.style.transition = 'none';
+            
+            currentIndex = targetIndex;
+            const baseShift = currentIndex * (SLIDE_WIDTH - OVERLAP);
+            const scaleCompensation = (SLIDE_WIDTH * (ACTIVE_SCALE - 1)) / 2;
+            const transformValue = - (baseShift - scaleCompensation);
+            carouselTrack.style.transform = `translateX(${transformValue}px)`;
+
+            // Re-enable transition and update active classes
+            setTimeout(() => {
+                carouselTrack.style.transition = `transform ${TRANSITION_DURATION}ms ease-in-out`;
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    if (i === currentIndex) {
+                        slide.classList.add('active');
+                    }
+                });
+            }, 50); 
+        }
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            updateCarousel();
+        }
+
+        // Functions for Auto-Rotation
+        function startAutoRotate() {
+            // Clear any existing interval to prevent overlapping loops
+            stopAutoRotate(); 
+            rotationInterval = setInterval(() => {
+                moveSlide(1); // Move to the right every 5 seconds
+            }, ROTATION_INTERVAL_MS);
+        }
+
+        function stopAutoRotate() {
+            clearInterval(rotationInterval);
+        }
+
+        // Stop rotation when the user hovers over the carousel
+        carouselContainer.addEventListener('mouseenter', stopAutoRotate);
+        carouselContainer.addEventListener('mouseleave', startAutoRotate);
+        
+        // Dot functions
+        function createDots() {
+            dotIndicatorsContainer.innerHTML = '';
+            for (let i = 0; i < ORIGINAL_SLIDES_COUNT; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot-indicator');
+                dot.addEventListener('click', () => {
+                    stopAutoRotate(); // Stop rotation on manual navigation
+                    currentIndex = i + 1; 
+                    updateCarousel();
+                    startAutoRotate(); // Resume rotation
+                });
+                dotIndicatorsContainer.appendChild(dot);
+            }
+        }
+
+        function updateDots(activeDotIndex) {
+            Array.from(dotIndicatorsContainer.children).forEach((dot, i) => {
+                dot.classList.toggle('active', i === activeDotIndex);
+            });
+        }
+
+        // Initial setup
+        createDots();
+        updateCarousel(); 
+        startAutoRotate(); // START THE CONTINUOUS ROTATION
+    </script>
+</body>
+</html>

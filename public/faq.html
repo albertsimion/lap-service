@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions (FAQ) - Dark Theme</title>
+    <style>
+        /* Define your primary dark color */
+        :root {
+            --color-dark-bg: #030F20;
+            --color-card-bg: #0E1A2B;
+            --color-text-light: #F0F6F9;
+            --color-text-dim: #AABBC3;
+            --color-accent: #3A8EEB; /* A bright, contrasting blue for links/icons */
+            --color-border: #1C2B40;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-dark-bg); /* Deep background */
+            color: var(--color-text-light); /* Light text on dark background */
+            line-height: 1.6;
+        }
+
+        /* Container Styles - Use max-width for scaling */
+        .container {
+            width: 90%; 
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: var(--color-card-bg); /* Slightly lighter dark for cards */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Deeper shadow for contrast */
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--color-accent); /* Accent color for the title */
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 10px;
+        }
+
+        /* FAQ Accordion Styling */
+        .faq-item {
+            margin-bottom: 12px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 10px rgba(58, 142, 235, 0.2); /* Subtle hover glow */
+        }
+
+        .faq-item details {
+            width: 100%;
+        }
+
+        .faq-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            background-color: var(--color-dark-bg); /* Same as body for blending */
+            list-style: none;
+            transition: background-color 0.3s ease;
+        }
+        
+        .faq-item summary:hover {
+            background-color: #152238; /* Slightly lighter on hover */
+        }
+
+        /* Custom icon styling */
+        .faq-item summary::after {
+            content: '\002B'; /* Plus sign Unicode */
+            font-size: 1.4em;
+            color: var(--color-accent);
+            transition: transform 0.3s ease;
+            font-weight: normal;
+            margin-left: 10px;
+        }
+
+        /* Styles when open */
+        .faq-item details[open] summary {
+            background-color: #1C2B40; /* Darker header when open */
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .faq-item details[open] summary::after {
+            content: '\2212'; /* Minus sign Unicode */
+            transform: rotate(0deg);
+        }
+
+        .faq-content {
+            padding: 18px 20px;
+            background-color: var(--color-card-bg);
+            color: var(--color-text-dim); /* Dimmer text for body content */
+        }
+
+        .faq-content p {
+            margin: 0;
+        }
+        
+        /* ********************************************************* */
+        /* MEDIA QUERY FOR RESPONSIVENESS (Mobile Optimization) */
+        /* ********************************************************* */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%; 
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8em; 
+                margin-bottom: 20px;
+            }
+
+            .faq-item summary {
+                padding: 12px 15px;
+                font-size: 1em;
+            }
+            
+            .faq-content {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+
+        <div class="faq-item">
+            <details>
+                <summary>What services do you offer?</summary>
+                <div class="faq-content">
+                    <p>We offer a full range of IT support services, including **network setup**, **software installation**, **system optimization**, **data recovery**, and hardware maintenance.</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="faq-item">
+            <details>
+                <summary>How can I book a service appointment?</summary>
+                <div class="faq-content">
+                    <p>You can book an appointment directly through our website, call our support line, or send an email to support@example.com. We aim to respond within 24 hours.</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="faq-item">
+            <details>
+                <summary>Do you provide remote support?</summary>
+                <div class="faq-content">
+                    <p>Yes, for many software and network issues, we can provide secure **remote support** to resolve your problem quickly without an on-site visit.</p>
+                </div>
+            </details>
+        </div>
+
+        <div class="faq-item">
+            <details>
+                <summary>What is your policy on data privacy and security?</summary>
+                <div class="faq-content">
+                    <p>We adhere to strict privacy policies. All data is handled with the utmost care, and any access for support is secured and temporary. We never share or sell client data. 🔒</p>
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+</body>
+</html>
