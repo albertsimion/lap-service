@@ -1,230 +1,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop Service Center</title>
-    <!-- Using Tailwind CDN since local file references cannot be loaded here -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Ensures anchor tags behave like blocks for the service cards */
-        .service-card {
-            display: block;
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        /* Custom style for the Capability icons to ensure they are visually clean */
-        /* ICON SIZE INCREASED HERE */
-        .capability-icon-wrapper {
-            flex-shrink: 0; /* Prevents icon from shrinking on small screens */
-            width: 8rem; /* Increased size from 5rem (80px) to 8rem (128px) */
-            height: 8rem; /* Increased size from 5rem (80px) to 8rem (128px) */
-            background-color: #dbeafe; /* bg-blue-50 */
-            border-radius: 9999px; /* rounded-full */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            /* Increased shadow for more impressiveness */
-            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06); 
-        }
-        .capability-icon {
-            width: 7rem; /* Increased size from 4rem (64px) to 7rem (112px) */
-            height: 7rem; /* Increased size from 4rem (64px) to 7rem (112px) */
-            object-fit: cover;
-            border-radius: 9999px; /* rounded-full */
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laptop Service Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .service-card {
+      display: block;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .capability-icon-wrapper {
+      flex-shrink: 0;
+      width: 8rem;
+      height: 8rem;
+      background-color: #dbeafe;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.1), 0 4px 8px -2px rgba(0, 0, 0, 0.06);
+    }
+
+    .capability-icon {
+      width: 7rem;
+      height: 7rem;
+      object-fit: cover;
+      border-radius: 9999px;
+    }
+
+    /* --- CAROUSEL STYLES ADJUSTED --- */
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      /* Set a fixed height based on the scaled active slide */
+      height: 360px; /* 300px * 1.2 = 360px */
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      position: absolute;
+      /* Keep left: 50% to center the starting point of the track */
+      left: 50%;
+      width: max-content;
+      transition: transform 0.5s ease-in-out;
+      align-items: center;
+    }
+
+    .carousel-slide {
+      flex: 0 0 auto;
+      width: 300px;
+      height: 300px;
+      /* Increased margin to create more space between slides */
+      margin: 0 40px; 
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      transition: transform 0.5s ease-in-out, z-index 0.5s ease-in-out, opacity 0.5s;
+      position: relative;
+      opacity: 0.7;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .carousel-slide.active {
+      /* Increased scale for more attention */
+      transform: scale(1.3);
+      opacity: 1;
+      z-index: 30;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1rem;
+    }
+    
+    .carousel-slide::after {
+        content: attr(data-title);
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .carousel-slide.active::after {
+        opacity: 1;
+    }
+
+
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 50;
+      font-size: 1.5rem;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background: rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-button-left {
+      /* Adjusted button position for better visibility outside the scaled center slide */
+      left: 10%; 
+    }
+
+    .nav-button-right {
+      /* Adjusted button position for better visibility outside the scaled center slide */
+      right: 10%;
+    }
+
+    .dot-indicator {
+      width: 8px;
+      height: 8px;
+      background-color: #4b5563;
+      border-radius: 50%;
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .dot-indicator.active {
+      background-color: #3b82f6;
+    }
+  </style>
 </head>
+
 <body class="bg-gray-100 font-sans">
 
-    <!-- Navbar -->
-    <!-- NOTE: If you need this navbar to be fixed, you must add 'fixed top-0 w-full z-50' classes here -->
-    <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center">
-        <div class="text-xl font-bold">Laptop Service</div>
-        <ul class="flex space-x-6">
-            <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
-            <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
-            <li><a href="pricing.html" class="hover:text-blue-400">Pricing</a></li>
-            <li><a href="about.html" class="hover:text-blue-400">About</a></li>
-            <li><a href="booking.html" class="hover:text-blue-400">Book Service</a></li>
-            <li><a href="faq.html" class="hover:text-blue-400">FAQ</a></li>
-            <li><a href="contact.html" class="hover:text-blue-400">Contact</a></li>
-        </ul>
-    </nav>
+  <nav class="bg-gray-900 text-white px-6 py-4 flex justify-between items-center fixed top-0 w-full z-50">
+    <div class="text-xl font-bold">Laptop Service</div>
+    <ul class="flex space-x-6">
+      <li><a href="index.html" class="hover:text-blue-400">Home</a></li>
+      <li><a href="services.html" class="hover:text-blue-400">Services</a></li>
+      <li><a href="optimization" class="hover:text-blue-400">Optimization</a></li>
+      <li><a href="#capabilities" class="hover:text-blue-400">Capabilities</a></li>
+      <li><a href="faq.html" class="hover:text-blue-400">faq</a></li>
+      <li><a href="#contact" class="hover:text-blue-400">Contact</a></li>
+    </ul>
+  </nav>
 
-    <!-- Hero Section -->
-    <section class="bg-gray-900 text-white py-16 px-6 md:px-10 flex flex-col-reverse md:flex-row items-center">
-        <!-- Left: Text -->
-        <div class="md:w-1/2 mb-10 md:mb-0">
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-left">
-                READY TO <span class="text-blue-400">SERVICE</span>
-            </h1>
-            <p class="mt-6 text-gray-300 text-left text-lg md:text-xl max-w-xl">
-                Precision-driven hardware servicing, OS deployment, BIOS configuration, and enterprise-grade system builds under one roof.
+  <section id="home" class="bg-gray-900 text-white py-24 px-6 md:px-10 flex flex-col-reverse md:flex-row items-center">
+    <div class="md:w-1/2 mb-10 md:mb-0">
+      <h1 class="text-6xl font-bold text-left">READY TO <span class="text-blue-400">SERVICE</span></h1>
+      <p class="mt-6 text-gray-300 text-lg md:text-xl max-w-xl">
+        Precision-driven hardware servicing, OS deployment, BIOS configuration, and enterprise-grade system builds under one roof.
+      </p>
+      <a href="#contact" class="mt-8 inline-block px-6 py-3 bg-blue-500 text-lg text-white rounded-lg hover:bg-blue-600 transition duration-300">
+        Schedule
+      </a>
+    </div>
+    <div class="md:w-1/2 flex justify-center mb-6 md:mb-0">
+      <img src="images/l.png" alt="Laptop Service" class="w-full max-w-md rounded-lg shadow-lg">
+    </div>
+  </section>
+
+  <section id="services" class="py-20 text-center bg-gray-100">
+    <h2 class="text-3xl font-bold mb-6 text-gray-900">Core Services</h2>
+    <div class="grid md:grid-cols-4 gap-6 px-8">
+      <a href="software-optimization.html" class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">Performance Optimization</a>
+      <a href="diagnostics-page.html" class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">Hardware Diagnostics</a>
+      <a href="net.html" class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">Network Service</a>
+      <a href="thermal-cleaning.html" class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">Thermal Cleaning</a>
+    </div>
+  </section>
+
+  <section id="optimization" class="bg-gray-900 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 id="carouselTitle" class="text-4xl font-extrabold mb-4">PERFORMANCE & OPTIMIZATION</h1>
+      <p class="text-lg text-gray-300 mb-12 max-w-2xl mx-auto">
+        Speed up your laptop with faster boot times, smoother multitasking, and longer battery life.
+      </p>
+
+      <div class="relative w-full max-w-6xl mx-auto carousel-container" id="carouselContainer">
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide is-clone"><img src="images/Datarecovery.png" alt="Clone 6"></div>
+          
+          <div class="carousel-slide" data-title="NETWORK SERVICE OPTIMIZATION"><a href="net.html"><img src="images/networkservice.png" alt="Network"></a></div>
+          <div class="carousel-slide" data-title="THERMAL MANAGEMENT & CLEANING"><a href="thermal-cleaning.html"><img src="images/ther.png" alt="Thermal"></a></div>
+          <div class="carousel-slide" data-title="PERFORMANCE & OPTIMIZATION"><a href="software-optimization.html"><img src="images/prefor.png" alt="Optimization"></a></div>
+          <div class="carousel-slide" data-title="SYSTEM DIAGNOSTICS & CHECKS"><a href="diagnostics-page.html"><img src="images/dia.png" alt="Diagnostics"></a></div>
+          <div class="carousel-slide" data-title="DATA RECOVERY & BACKUP"><a href="data-recovery.html"><img src="images/Datarecovery.png" alt="Data Recovery"></a></div>
+
+          <div class="carousel-slide is-clone"><a href="network-service.html"><img src="images/networkservice.png" alt="Clone 1"></a></div>
+        </div>
+
+        <button class="nav-button nav-button-left" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="nav-button nav-button-right" onclick="moveSlide(1)">&#10095;</button>
+        <div class="flex justify-center mt-8 space-x-2 absolute bottom-4 w-full" id="dotIndicators"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-3xl font-semibold text-center mb-4 text-gray-900">What We Can Do</h2>
+      <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
+        Our capabilities are built to support both individual users and enterprise-grade systems.
+      </p>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+          <div class="capability-icon-wrapper"><img src="images/c.png" alt="Certified Icon" class="capability-icon"></div>
+          <div>
+            <h3 class="text-lg font-semibold text-blue-600">Certified Technicians</h3>
+            <p class="text-gray-600 mt-2">Certified engineers with years of experience in repair and optimization.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+          <div class="capability-icon-wrapper">
+            <img src="images/c2.png" alt="Nationwide Icon" class="capability-icon">
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-blue-600">Nationwide Service</h3>
+            <p class="text-gray-600 mt-2">
+              We operate through a well-connected logistics network providing pickup & delivery options across many cities so you can get professional support wherever you are.
             </p>
-            
-            <!-- ADJUSTED BUTTON: Smaller padding (px-6 py-3) and larger text (text-lg) -->
-            <a href="booking.html" class="mt-8 inline-block px-6 py-3 bg-blue-500 text-lg text-white rounded-lg hover:bg-blue-600 transition duration-300">
-                Schedule
-            </a>
+          </div>
         </div>
 
-        <!-- Right: Image -->
-        <div class="md:w-1/2 flex justify-center mb-6 md:mb-0">
-            <!-- Added max-w-full and h-auto for better responsiveness -->
-            <img src="images/l.png" alt="Laptop Service" class="w-full max-w-md rounded-lg shadow-lg">
-        </div>
-    </section>
-
-    <!-- Core Services -->
-    <section id="services" class="py-12 text-center bg-gray-100">
-        <!-- Text color changed to visible dark text against light background -->
-        <h2 class="text-3xl font-bold mb-6 text-gray-900">Core Services</h2>
-        <div class="grid md:grid-cols-4 gap-6 px-8">
-            
-            <!-- Service 1: Software Optimization (Reduced size p-4, increased text text-lg) -->
-            <a href="software-optimization.html" 
-               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
-                Software Optimization
-            </a>
-
-            <!-- Service 2: Hardware Diagnostics (Reduced size p-4, increased text text-lg) -->
-            <a href="diagnostics-page.html" 
-               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
-                Hardware Diagnostics
-            </a>
-
-            <!-- Service 3: Network Service (Reduced size p-4, increased text text-lg) -->
-            <a href="net.html" 
-               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
-                Network Service
-            </a>
-
-            <!-- Service 4: Thermal Cleaning (Reduced size p-4, increased text text-lg) -->
-            <a href="thermal-cleaning.html" 
-               class="service-card bg-gray-800 text-white text-lg p-4 rounded-xl shadow hover:shadow-2xl hover:bg-gray-700">
-                Thermal Cleaning
-            </a>
-            
-        </div>
-    </section>
-
-    <!-- Capabilities (new section below Core Services) -->
-    <section id="capabilities" class="py-12 bg-gray-100">
-        <div class="max-w-6xl mx-auto px-6">
-            <!-- Heading text color is dark by default but explicitly ensuring it is visible -->
-            <h2 class="text-2xl md:text-3xl font-semibold text-center mb-4 text-gray-900">What We Can Do</h2>
-            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-8">
-                Our capabilities are built to support both individual users and enterprise-grade systems — from precise hardware repair to performance tuning and secure data management.
+        <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+          <div class="capability-icon-wrapper">
+            <img src="images/c3.png" alt="Education Icon" class="capability-icon">
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-blue-600">Customer Education</h3>
+            <p class="text-gray-600 mt-2">
+              We don't just fix issues — we help customers understand their systems better with clear guidance and recommendations to avoid repeat problems.
             </p>
-
-            <div class="grid gap-6 md:grid-cols-2">
-                <!-- Certified Technicians -->
-                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
-                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
-                    <div class="capability-icon-wrapper">
-                        <img src="images/c.png" alt="Certified Icon" class="capability-icon">
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-blue-600">Certified Technicians</h3>
-                        <p class="text-gray-600 mt-2">
-                            Our team comprises industry-certified engineers and system specialists with years of hands-on experience in laptop hardware repair, operating system deployment, BIOS configuration, and performance optimization.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Quality Assurance -->
-                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
-                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
-                    <div class="capability-icon-wrapper">
-                        <img src="images/c1.png" alt="Quality Icon" class="capability-icon">
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-blue-600">Quality Assurance</h3>
-                        <p class="text-gray-600 mt-2">
-                            Every machine goes through multi-stage testing and verification — burn-in tests, driver validation and performance checks — to ensure reliability before delivery.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Nationwide Service -->
-                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
-                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
-                    <div class="capability-icon-wrapper">
-                        <img src="images/c2.png" alt="Nationwide Icon" class="capability-icon">
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-blue-600">Nationwide Service</h3>
-                        <p class="text-gray-600 mt-2">
-                            We operate through a well-connected logistics network providing pickup & delivery options across many cities so you can get professional support wherever you are.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Customer Education -->
-                <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
-                    <!-- ICON FIX: Used custom classes for better sizing (w-16 h-16) -->
-                    <div class="capability-icon-wrapper">
-                        <img src="images/c3.png" alt="Education Icon" class="capability-icon">
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-blue-600">Customer Education</h3>
-                        <p class="text-gray-600 mt-2">
-                            We don't just fix issues — we help customers understand their systems better with clear guidance and recommendations to avoid repeat problems.
-                        </p>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-    </section>
 
-    <!-- Contact -->
-    <section id="contact" class="py-12 bg-gray-900 text-white">
-        <h2 class="text-3xl font-bold text-center mb-6">Contact Us</h2>
-        <div class="max-w-lg mx-auto">
-            <form id="contactForm" class="space-y-4">
-                <input type="text" name="name" placeholder="Your Name" class="w-full px-4 py-2 rounded text-black" required>
-                <input type="email" name="email" placeholder="Your Email" class="w-full px-4 py-2 rounded text-black" required>
-                <textarea name="message" placeholder="Your Message" class="w-full px-4 py-2 rounded text-black" required></textarea>
-                <button type="submit" class="w-full bg-blue-500 py-2 rounded hover:bg-blue-600">Send</button>
-            </form>
-            <p id="responseMessage" class="mt-4 text-center"></p>
+        <div class="flex items-start gap-4 p-6 bg-white rounded-lg shadow">
+          <div class="capability-icon-wrapper"><img src="images/c1.png" alt="Quality Icon" class="capability-icon"></div>
+          <div>
+            <h3 class="text-lg font-semibold text-blue-600">Quality Assurance</h3>
+            <p class="text-gray-600 mt-2">Multi-stage testing ensures every device meets our standards.</p>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <script>
-    document.getElementById('contactForm').addEventListener('submit', async function(event) {
-        event.preventDefault();
+  <section id="contact" class="py-20 bg-gray-900 text-white">
+    <h2 class="text-3xl font-bold text-center mb-6">Contact Us</h2>
+    <div class="max-w-lg mx-auto">
+      <form id="contactForm" class="space-y-4">
+        <input type="text" name="name" placeholder="Your Name" class="w-full px-4 py-2 rounded text-black" required>
+        <input type="email" name="email" placeholder="Your Email" class="w-full px-4 py-2 rounded text-black" required>
+        <textarea name="message" placeholder="Your Message" class="w-full px-4 py-2 rounded text-black" required></textarea>
+        <button type="submit" class="w-full bg-blue-500 py-2 rounded hover:bg-blue-600">Send</button>
+      </form>
+      <p id="responseMessage" class="mt-4 text-center"></p>
+    </div>
+  </section>
 
-        const formData = {
-            name: this.name.value,
-            email: this.email.value,
-            message: this.message.value
-        };
+  <script>
+    const carouselTitle = document.getElementById('carouselTitle'); 
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.children);
+    // Find the number of non-clone slides
+    const numRealSlides = slides.filter(s => !s.classList.contains('is-clone')).length; 
+    const startIndex = slides.findIndex(s => !s.classList.contains('is-clone'));
+    let index = startIndex; // Start at the first real slide's index
+    const INTERVAL = 4000;
+    let timer;
+    
+    // --- ADJUSTED CAROUSEL CONSTANTS ---
+    const SLIDE_WIDTH = 300; // From CSS
+    const SLIDE_MARGIN = 40; // From CSS (margin: 0 40px)
+    const FULL_SLIDE_WIDTH = SLIDE_WIDTH + SLIDE_MARGIN * 2; // 380px
 
-        try {
-            const res = await fetch("http://localhost:5000/api/contact", {   // backend API
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData)
-            });
+    // This is the amount needed to shift one slide left or right to center the next/previous one
+    // New shift amount: SLIDE_WIDTH + SLIDE_MARGIN * 2 = 380
+    const SHIFT_AMOUNT = FULL_SLIDE_WIDTH; 
 
-            const result = await res.json();
-            if (result.success) {
-                document.getElementById('responseMessage').textContent =
-                    "✅ Thank you for your message! We will be in touch shortly.";
-                this.reset();
-            } else {
-                document.getElementById('responseMessage').textContent =
-                    "❌ Failed to send message. Try again later.";
-            }
-        } catch (error) {
-            console.error("Error:", error);
-            document.getElementById('responseMessage').textContent =
-                "⚠️ Server error. Please try again.";
+    // Helper to get real index (0 to numRealSlides - 1)
+    function getRealIndex(currentIndex) {
+        let realIndex = currentIndex - startIndex;
+        if (realIndex < 0) {
+            realIndex += numRealSlides;
+        } else if (realIndex >= numRealSlides) {
+            realIndex -= numRealSlides;
         }
+        return realIndex;
+    }
+
+    function updateTitle(slide) {
+        const title = slide.getAttribute('data-title');
+        if (title && carouselTitle) {
+            carouselTitle.textContent = title;
+        } else if (carouselTitle) {
+             // Fallback for clones or slides without data-title
+            carouselTitle.textContent = "PERFORMANCE & OPTIMIZATION"; 
+        }
+    }
+
+
+    function updateCarousel() {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[index].classList.add('active');
+        
+        updateTitle(slides[index]);
+
+        // Calculate offset: Move the track left by (index * SHIFT_AMOUNT).
+        // Since the track starts at left: 50%, this centers the active slide.
+        const offset = -index * SHIFT_AMOUNT;
+        track.style.transform = `translateX(${offset}px)`;
+
+        // Update dots
+        const dotsContainer = document.getElementById('dotIndicators');
+        dotsContainer.innerHTML = '';
+        const realIndex = getRealIndex(index);
+        
+        for (let i = 0; i < numRealSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot-indicator');
+            if (i === realIndex) {
+                dot.classList.add('active');
+            }
+            dot.addEventListener('click', () => {
+                let targetIndex = startIndex + i; 
+                index = targetIndex;
+                updateCarousel();
+                resetTimer();
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function moveSlide(dir) {
+        let newIndex = index + dir;
+
+        if (newIndex === slides.length - 1 && dir === 1) {
+            // Moved to the last clone (Clone 1), play transition, then jump to the first real slide
+            index = newIndex;
+            updateCarousel(); // Show the last clone's position
+            track.style.transition = 'transform 0.5s ease-in-out';
+            
+            // Wait for the transition to finish, then snap to the real slide
+            setTimeout(() => {
+                 track.style.transition = 'none'; 
+                 index = startIndex; // Index of the first real slide
+                 updateCarousel();
+                 // Re-enable transition for the next move
+                 setTimeout(() => { track.style.transition = 'transform 0.5s ease-in-out'; }, 50);
+            }, 500); // 500ms is the transition duration
+            
+        } else if (newIndex === 0 && dir === -1) {
+            // Moved to the first clone (Clone 6), play transition, then jump to the last real slide
+            index = newIndex;
+            updateCarousel(); // Show the first clone's position
+            track.style.transition = 'transform 0.5s ease-in-out';
+            
+            // Wait for the transition to finish, then snap to the real slide
+            setTimeout(() => {
+                track.style.transition = 'none';
+                index = startIndex + numRealSlides - 1; // Index of the last real slide
+                updateCarousel();
+                setTimeout(() => { track.style.transition = 'transform 0.5s ease-in-out'; }, 50);
+            }, 500);
+
+        } else if (newIndex >= slides.length - 1 || newIndex <= 0) {
+            // Prevent moving past the clones until the transition handles the jump
+            // This is handled by the conditions above, so do nothing here for clarity.
+            // If the timer is fast, we need to ensure index stays within bounds until the snap.
+            index = newIndex;
+            updateCarousel();
+        } 
+        else {
+            // Normal move
+            index = newIndex;
+            updateCarousel();
+        }
+    }
+    
+    // Function to reset the auto-play timer
+    function resetTimer() {
+        clearInterval(timer);
+        startCarousel();
+    }
+
+
+    function startCarousel() {
+      // Use the full moveSlide logic, which handles the snap for infinite effect
+      timer = setInterval(() => moveSlide(1), INTERVAL);
+    }
+
+    // Set initial state
+    updateCarousel();
+    startCarousel();
+
+    // Event listeners for pause/resume
+    document.getElementById('carouselContainer').addEventListener('mouseenter', () => clearInterval(timer));
+    document.getElementById('carouselContainer').addEventListener('mouseleave', startCarousel);
+    
+    // Ensure button clicks also reset the timer
+    document.querySelectorAll('.nav-button').forEach(button => {
+        button.addEventListener('click', resetTimer);
     });
-</script>
+
+    // Contact form script
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const data = {
+        name: this.name.value,
+        email: this.email.value,
+        message: this.message.value
+      };
+
+      // Note: The fetch request below will only work if a local server is running on port 5000.
+      const res = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      document.getElementById('responseMessage').textContent = result.success
+        ? "✅ Thank you for your message!"
+        : "❌ Failed to send message.";
+    });
+  </script>
 </body>
 </html>
